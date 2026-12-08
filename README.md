@@ -21,25 +21,44 @@ Download the package for your operating system from the [Latest Release](https:/
 
 ### Linux (`x86_64`)
 
-- **AppImage (Portable, Recommended for Auto-Update):**
-  ```bash
-  chmod +x DBKrub-*-linux-x86_64.AppImage
-  ./DBKrub-*-linux-x86_64.AppImage
-  ```
-- **Debian / Ubuntu (`.deb`):**
-  ```bash
-  sudo apt install ./DBKrub-*-linux-amd64.deb
-  ```
-- **Flatpak (`.flatpak`):**
-  ```bash
-  flatpak install --user DBKrub-*-linux-x86_64.flatpak
-  flatpak run io.dbkrub.DBKrub
-  ```
-- **Tarball (`.tar.gz`):**
-  ```bash
-  tar -xzf DBKrub-*-linux-x64.tar.gz
-  ./DBKrub-*-linux-x64/dbkrub-desktop
-  ```
+#### 1. AppImage (Portable, Full Auto-Update Support)
+
+```bash
+chmod +x DBKrub-*-linux-x86_64.AppImage
+./DBKrub-*-linux-x86_64.AppImage
+```
+
+> **Note (FUSE 2 Requirement):** The AppImage currently uses `electron-builder` v25's AppImageKit runtime, which requires **`libfuse.so.2` (FUSE 2)** rather than FUSE 3. If double-clicking does nothing or you see `dlopen(): error loading libfuse.so.2`, install FUSE 2 for your distro or run with `--appimage-extract-and-run`:
+>
+> - **Ubuntu 24.04+ / Debian:** `sudo apt install libfuse2t64` *(Ubuntu 22.04: `sudo apt install libfuse2`)*
+> - **Arch / CachyOS / Manjaro / EndeavourOS:** `sudo pacman -S fuse2`
+> - **Fedora:** `sudo dnf install fuse-libs`
+> - **Run without installing FUSE 2:** `./DBKrub-*-linux-x86_64.AppImage --appimage-extract-and-run`
+
+To add **DBKrub** to your Application Menu, manage the AppImage with [Gear Lever](https://flathub.org/apps/it.mijorus.gearlever) or **AppImageLauncher** (keeping a fixed path ensures Auto-Update preserves your menu shortcut).
+
+#### 2. Debian / Ubuntu (`.deb` — Adds App Menu Icon Automatically)
+
+```bash
+sudo apt install ./DBKrub-*-linux-amd64.deb
+```
+
+#### 3. Flatpak (`.flatpak` — No FUSE 2 Required, Adds App Menu Icon Automatically)
+
+Requires Flathub runtime `24.08` (`org.freedesktop.Platform//24.08`):
+
+```bash
+flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak install --user DBKrub-*-linux-x86_64.flatpak
+flatpak run io.dbkrub.DBKrub
+```
+
+#### 4. Portable Tarball (`.tar.gz` — No FUSE 2 Required)
+
+```bash
+tar -xzf DBKrub-*-linux-x64.tar.gz
+./DBKrub-*-linux-x64/dbkrub-desktop
+```
 
 ### Windows (`x64`)
 
