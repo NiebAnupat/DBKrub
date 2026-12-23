@@ -39,6 +39,18 @@ Common options:
 - `--file <path>`: install from a local `.AppImage` or `.tar.gz` file
 - `--uninstall`: remove the app, launcher, icon, and shortcut (preserves `~/.config/DBKrub`)
 
+**Uninstall:**
+
+```bash
+# User install (default)
+curl -fsSL https://raw.githubusercontent.com/NiebAnupat/DBKrub/main/scripts/install-linux.sh | bash -s -- --uninstall
+
+# System-wide install (--system)
+curl -fsSL https://raw.githubusercontent.com/NiebAnupat/DBKrub/main/scripts/install-linux.sh | sudo bash -s -- --system --uninstall
+```
+
+User data and connection settings in `~/.config/DBKrub` are preserved; run `rm -rf ~/.config/DBKrub` if you want to remove them too.
+
 #### 2. AppImage (Portable, Full Auto-Update Support)
 
 ```bash
