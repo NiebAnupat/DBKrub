@@ -3,7 +3,7 @@ set -euo pipefail
 
 DEFAULT_REPO="NiebAnupat/DBKrub"
 REPO="${DBKRUB_REPO:-$DEFAULT_REPO}"
-METHOD="appimage"
+METHOD="tar"
 METHOD_EXPLICIT=false
 VERSION_ARG="latest"
 SCOPE="user"
@@ -55,7 +55,7 @@ Usage:
 
 Options:
   --version <ver>       Version to install (e.g. v0.6.6, 0.6.6, or latest). Default: latest
-  --method <type>       Install format: appimage (default, auto-updates) or tar
+  --method <type>       Install format: tar (default, fast startup + auto-update) or appimage
   --file <path>         Install from a local .AppImage or .tar.gz file
   --system              Install/uninstall system-wide under /opt/dbkrub (requires root/sudo)
   --uninstall           Remove DBKrub installation and shortcut (keeps ~/.config/DBKrub data)
@@ -64,7 +64,7 @@ Options:
 
 Examples:
   curl -fsSL https://raw.githubusercontent.com/NiebAnupat/DBKrub/main/scripts/install-linux.sh | bash
-  ./scripts/install-linux.sh --method tar
+  ./scripts/install-linux.sh --method appimage
   sudo ./scripts/install-linux.sh --system
   ./scripts/install-linux.sh --file ~/Downloads/DBKrub-0.6.6-linux-x86_64.AppImage
   ./scripts/install-linux.sh --uninstall
@@ -666,9 +666,12 @@ EOF
   [[ -f "$ICON_SVG_PATH" ]] && log "  Icon SVG: ${ICON_SVG_PATH}"
   [[ -f "$ICON_PNG_PATH" ]] && log "  Icon PNG: ${ICON_PNG_PATH}"
 
-  if [[ "$SCOPE" == "user" && "$METHOD" == "appimage" ]]; then
+  if [[ "$SCOPE" == "user" ]]; then
     log ""
-    log "In-app auto-updates are enabled for this AppImage installation."
+    log "In-app auto-updates are enabled for this installation."
+  elif [[ "$SCOPE" == "system" ]]; then
+    log ""
+    log "To update this system-wide installation later, re-run this script with sudo."
   fi
 
   if [[ ":${PATH}:" != *":${BIN_DIR}:"* ]]; then
