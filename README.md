@@ -21,7 +21,25 @@ Download the package for your operating system from the [Latest Release](https:/
 
 ### Linux (`x86_64`)
 
-#### 1. AppImage (Portable, Full Auto-Update Support)
+#### 1. Quick Install Script (Recommended — App Menu Icon + Auto-Update)
+
+Install the latest release with the `dbkrub` CLI launcher and desktop application icon/shortcut:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/NiebAnupat/DBKrub/main/scripts/install-linux.sh | bash
+```
+
+By default, this installs the AppImage for the current user (`~/.local/share/dbkrub/DBKrub.AppImage`) so built-in in-app Auto-Update works out of the box while keeping the fixed path and menu shortcut intact. It also verifies SHA-256 checksums against `SHA256SUMS-linux.txt` and automatically falls back to `APPIMAGE_EXTRACT_AND_RUN=1` if `libfuse.so.2` (FUSE 2) is not installed.
+
+Common options:
+
+- `--method tar`: install from the `.tar.gz` archive instead of AppImage (update by re-running the script)
+- `--system`: install/uninstall system-wide under `/opt/dbkrub` (run with `sudo`; update by re-running with `sudo`)
+- `--version v0.6.6`: pin a specific release version
+- `--file <path>`: install from a local `.AppImage` or `.tar.gz` file
+- `--uninstall`: remove the app, launcher, icon, and shortcut (preserves `~/.config/DBKrub`)
+
+#### 2. AppImage (Portable, Full Auto-Update Support)
 
 ```bash
 chmod +x DBKrub-*-linux-x86_64.AppImage
@@ -37,13 +55,13 @@ chmod +x DBKrub-*-linux-x86_64.AppImage
 
 To add **DBKrub** to your Application Menu, manage the AppImage with [Gear Lever](https://flathub.org/apps/it.mijorus.gearlever) or **AppImageLauncher** (keeping a fixed path ensures Auto-Update preserves your menu shortcut).
 
-#### 2. Debian / Ubuntu (`.deb` — Adds App Menu Icon Automatically)
+#### 3. Debian / Ubuntu (`.deb` — Adds App Menu Icon Automatically)
 
 ```bash
 sudo apt install ./DBKrub-*-linux-amd64.deb
 ```
 
-#### 3. Flatpak (`.flatpak` — No FUSE 2 Required, Adds App Menu Icon Automatically)
+#### 4. Flatpak (`.flatpak` — No FUSE 2 Required, Adds App Menu Icon Automatically)
 
 Requires Flathub runtime `24.08` (`org.freedesktop.Platform//24.08`):
 
@@ -53,7 +71,7 @@ flatpak install --user DBKrub-*-linux-x86_64.flatpak
 flatpak run io.dbkrub.DBKrub
 ```
 
-#### 4. Portable Tarball (`.tar.gz` — No FUSE 2 Required)
+#### 5. Portable Tarball (`.tar.gz` — No FUSE 2 Required)
 
 ```bash
 tar -xzf DBKrub-*-linux-x64.tar.gz
