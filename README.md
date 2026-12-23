@@ -29,15 +29,27 @@ Install the latest release with the `dbkrub` CLI launcher and desktop applicatio
 curl -fsSL https://raw.githubusercontent.com/NiebAnupat/DBKrub/main/scripts/install-linux.sh | bash
 ```
 
-By default, this installs the AppImage for the current user (`~/.local/share/dbkrub/DBKrub.AppImage`) so built-in in-app Auto-Update works out of the box while keeping the fixed path and menu shortcut intact. It also verifies SHA-256 checksums against `SHA256SUMS-linux.txt` and automatically falls back to `APPIMAGE_EXTRACT_AND_RUN=1` if `libfuse.so.2` (FUSE 2) is not installed.
+By default, this extracts the `.tar.gz` archive for the current user (`~/.local/share/dbkrub/app`) for fast native startup with no FUSE 2 requirement. It verifies SHA-256 checksums against `SHA256SUMS-linux.txt` and supports built-in in-app Auto-Update (via SHA-256 verified atomic swap) starting with `v0.6.7+`.
 
 Common options:
 
-- `--method tar`: install from the `.tar.gz` archive instead of AppImage (update by re-running the script)
+- `--method appimage`: install the AppImage instead of `.tar.gz` (with automatic `APPIMAGE_EXTRACT_AND_RUN=1` fallback if `libfuse.so.2` is missing)
 - `--system`: install/uninstall system-wide under `/opt/dbkrub` (run with `sudo`; update by re-running with `sudo`)
 - `--version v0.6.6`: pin a specific release version
 - `--file <path>`: install from a local `.AppImage` or `.tar.gz` file
 - `--uninstall`: remove the app, launcher, icon, and shortcut (preserves `~/.config/DBKrub`)
+
+**Uninstall:**
+
+```bash
+# User install (default)
+curl -fsSL https://raw.githubusercontent.com/NiebAnupat/DBKrub/main/scripts/install-linux.sh | bash -s -- --uninstall
+
+# System-wide install (--system)
+curl -fsSL https://raw.githubusercontent.com/NiebAnupat/DBKrub/main/scripts/install-linux.sh | sudo bash -s -- --system --uninstall
+```
+
+User data and connection settings in `~/.config/DBKrub` are preserved; run `rm -rf ~/.config/DBKrub` if you want to remove them too.
 
 #### 2. AppImage (Portable, Full Auto-Update Support)
 
