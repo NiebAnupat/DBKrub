@@ -438,13 +438,13 @@ install_tarball() {
   local extracted_root=""
   mkdir -p "$INSTALL_DIR" "$stage_dir"
 
-  tar -xzf "$src" -C "$stage_dir" --strip-components=1
+  tar -xzf "$src" -C "$stage_dir" --strip-components=1 --no-same-owner
   if [[ -e "$stage_dir/dbkrub-desktop" ]]; then
     extracted_root="$stage_dir"
   else
     local raw_dir="$TMP_DIR/tar-raw"
     mkdir -p "$raw_dir"
-    tar -xzf "$src" -C "$raw_dir"
+    tar -xzf "$src" -C "$raw_dir" --no-same-owner
     local found_bin
     found_bin="$(find "$raw_dir" -maxdepth 4 -type f -name 'dbkrub-desktop' | head -n 1 || true)"
     [[ -n "$found_bin" ]] || die "Could not find 'dbkrub-desktop' inside $src."
@@ -455,15 +455,17 @@ install_tarball() {
   if [[ -f "$extracted_root/resources/bin/dbkrub-engine" ]]; then
     chmod 0755 "$extracted_root/resources/bin/dbkrub-engine"
   fi
-  if [[ "$SCOPE" == "system" && -f "$extracted_root/chrome-sandbox" ]]; then
-    chown root:root "$extracted_root/chrome-sandbox"
-    chmod 4755 "$extracted_root/chrome-sandbox"
-  fi
 
   local new_dir="$INSTALL_DIR/.app.new"
   local old_dir="$INSTALL_DIR/.app.old"
   rm -rf "$new_dir" "$old_dir"
   cp -a "$extracted_root" "$new_dir"
+  if [[ "$SCOPE" == "system" ]]; then
+    chown -R root:root "$new_dir"
+    if [[ -f "$new_dir/chrome-sandbox" ]]; then
+      chmod 4755 "$new_dir/chrome-sandbox"
+    fi
+  fi
   if [[ -e "$INSTALL_DIR/app" ]]; then
     mv "$INSTALL_DIR/app" "$old_dir"
   fi
